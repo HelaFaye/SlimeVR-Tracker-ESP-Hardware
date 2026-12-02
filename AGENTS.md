@@ -28,3 +28,13 @@ This repository generates and validates the I2SPI hub/node KiCad hardware, symbo
 - Do not invent pin assignments, current budgets, pull-up values, cable limits, or signal integrity conclusions. Every claim must be traceable to a datasheet, measured result, or clearly labeled engineering estimate.
 - Firmware/QEMU tests can check protocol and control logic but cannot prove board routing, connector fit, cable integrity, voltage drop, EMC, thermal behavior, or fabrication quality. Keep bench validation items explicit and do not mark a design production-ready before those checks.
 - Coordinate pinout/protocol/electrical changes with `SlimeVR-Tracker-ESP`; update the shared specification and handoff in the relevant repositories.
+
+## Regular upstream and dependency review
+
+This project vendors board-symbol/footprint libraries and shares hardware/protocol contracts with the SlimeVR firmware repositories.
+- At the start of work touching an integration, check the authoritative upstream repository, supported development branch, recent commits, tags/releases, changelog, and relevant security advisories.
+- While the integration remains active, repeat this review at least monthly and before releases or major integration milestones. Record the review date, exact upstream refs/versions, relevant changes, and whether each was adopted, deferred, or rejected with a reason.
+- Check for upstream fixes to known local issues, API/ABI changes, compatibility breaks, and security fixes. Do not assume a locally pinned version is current merely because it builds.
+- Compare changes before adopting them. Prefer narrow, reproducible updates or backports over blind merges. Preserve local modifications, patch provenance, hashes, attribution, and license notices.
+- Run the upstream component's applicable tests and this repository's integration tests after updates. Keep version pins when a newer revision is not yet validated, and explain why.
+- Contribute generally useful fixes to the project that owns the defect when appropriate; link the upstream issue, PR, or commit in the local progress/handoff record.
