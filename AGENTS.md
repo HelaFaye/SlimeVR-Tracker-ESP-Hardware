@@ -67,7 +67,7 @@ Applies to forks and to copied/vendored code, submodules, patches, generated cod
 
 This repository generates and validates the I2SPI hub/node KiCad hardware, symbols, footprints, BOM, and manufacturing panel. The matching firmware repository defines the I2SPI wire protocol and cable pinout.
 
-- Read `docs/BOARD-SPECS.md`, the firmware repo's `docs/I2SPI.md` and `docs/dev/HARDWARE-RJ45-SPI-BUS.md`, plus generator source before changing a net, footprint, connector, or power path.
+- Read `docs/BOARD-SPECS.md`, the matching files in the sibling `HelaFaye/SlimeVR-Tracker-ESP` repository: `docs/I2SPI.md` and `docs/dev/HARDWARE-RJ45-SPI-BUS.md` (these are cross-repository references, not files in this hardware repository), plus generator source before changing a net, footprint, connector, or power path.
 - Treat generator inputs as source of truth and verify deterministic regeneration, symbol/footprint integrity, BOM consistency, board variants, ERC/DRC, and netlist connectivity. Run `./verify.sh` and the documented `gen/verify.py` checks after relevant edits.
 - Do not invent pin assignments, current budgets, pull-up values, cable limits, or signal integrity conclusions. Every claim must be traceable to a datasheet, measured result, or clearly labeled engineering estimate.
 - Firmware/QEMU tests can check protocol and control logic but cannot prove board routing, connector fit, cable integrity, voltage drop, EMC, thermal behavior, or fabrication quality. Keep bench validation items explicit and do not mark a design production-ready before those checks.
