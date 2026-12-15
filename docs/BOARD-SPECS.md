@@ -139,6 +139,14 @@ built for this example.
 | `SENSOR_PWR_G` | PA3 | 7 | Gate of the VCC pass MOSFET (DEC-014) |
 | `GND` | GND | 8 | |
 
+**This board is a sensor node, not a fan-hub selector.** The node firmware's
+`FAN_HUB_SELECTOR` build (HelaFaye/SlimeVR-Tracker-ESP PR #5, draft; its `docs/I2SPI.md`
+identity-status extension, bits 4-5) repurposes PA3 as a live SPI_READY *input* from the
+fan hub's ESP32-S3, and needs a pull-down on it so READY reads low while the S3 is reset
+or unpowered. Here PA3 drives `SENSOR_PWR_G`, the pass MOSFET's gate. Don't flash the
+fan-hub build onto this board, and don't fit the FET circuit on a fan-hub selector. No
+fan-hub selector board is generated here yet; its S3 pin and pull-down value are open.
+
 Pin numbers are from KiCad's `ATtiny202-SS` symbol, which `ATtiny412-SS` extends.
 `gen/check_node_pins.py` checks `gen/boards.py` against them and against the ports the
 node firmware drives. An earlier revision had six of the eight pins on the wrong pads.
